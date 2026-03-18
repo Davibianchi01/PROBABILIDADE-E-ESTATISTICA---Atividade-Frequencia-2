@@ -1,0 +1,161 @@
+# ==========================================
+# PROGRAMA DE ANÁLISE DE IDADES
+# ==========================================
+
+def ler_idades():
+    """
+    Lê quantas idades o usuário quiser informar.
+    Retorna uma lista de idades válidas.
+    """
+    idades = []
+
+    while True:
+        entrada = input("Digite uma idade (ou 'fim' para encerrar): ")
+
+        if entrada.lower() == 'fim':
+            break
+
+        try:
+            idade = int(entrada)
+            if idade < 0:
+                print("⚠️ Idade inválida. Digite um valor >= 0.")
+            else:
+                idades.append(idade)
+        except ValueError:
+            print("⚠️ Entrada inválida. Digite um número inteiro.")
+
+    return idades
+
+
+# ==========================================
+
+def gerar_rol(idades):
+    """
+    Organiza as idades em ordem crescente (rol).
+    """
+    return sorted(idades)
+
+
+# ==========================================
+
+def calcular_frequencia(rol):
+    """
+    Calcula a frequência absoluta das idades.
+    Retorna um dicionário {idade: frequência}.
+    """
+    freq = {}
+
+    for idade in rol:
+        if idade in freq:
+            freq[idade] += 1
+        else:
+            freq[idade] = 1
+
+    return freq
+
+
+# ==========================================
+
+def calcular_frequencia_acumulada(freq):
+    """
+    Calcula a frequência acumulada em ordem crescente.
+    Retorna um dicionário {idade: frequência acumulada}.
+    """
+    fac = {}
+    acumulado = 0
+
+    for idade in sorted(freq):
+        acumulado += freq[idade]
+        fac[idade] = acumulado
+
+    return fac
+
+
+# ==========================================
+
+def calcular_frequencia_relativa(freq, total):
+    """
+    Calcula a frequência relativa.
+    Retorna um dicionário {idade: frequência relativa}.
+    """
+    fr = {}
+
+    for idade in freq:
+        fr[idade] = freq[idade] / total
+
+    return fr
+
+
+# ==========================================
+
+def calcular_frequencia_relativa_acumulada(fr):
+    """
+    Calcula a frequência relativa acumulada em ordem crescente.
+    Retorna um dicionário {idade: frequência relativa acumulada}.
+    """
+    frac = {}
+    acumulado = 0
+
+    for idade in sorted(fr):
+        acumulado += fr[idade]
+        frac[idade] = acumulado
+
+    return frac
+
+
+# ==========================================
+
+def exibir_rol(rol):
+    """
+    Exibe o rol das idades.
+    """
+    print("\n=== ROL DAS IDADES ===")
+    print(rol)
+
+
+# ==========================================
+
+def exibir_tabela(freq, fac, fr, frac):
+    """
+    Exibe todas as frequências em formato de tabela.
+    """
+    print("\n=== TABELA DE FREQUÊNCIAS ===")
+    print("-" * 60)
+    print(f"{'Idade':<10}{'F':<10}{'Fac':<10}{'Fr':<10}{'Frac':<10}")
+    print("-" * 60)
+
+    for idade in sorted(freq):
+        print(f"{idade:<10}{freq[idade]:<10}{fac[idade]:<10}{fr[idade]:<10.2f}{frac[idade]:<10.2f}")
+
+    print("-" * 60)
+
+
+# ==========================================
+
+def main():
+    """
+    Função principal que executa o programa.
+    """
+    print("=== ANÁLISE DE IDADES ===")
+
+    idades = ler_idades()
+
+    if not idades:
+        print("⚠️ Nenhuma idade foi informada.")
+        return
+
+    rol = gerar_rol(idades)
+    freq = calcular_frequencia(rol)
+    fac = calcular_frequencia_acumulada(freq)
+    fr = calcular_frequencia_relativa(freq, len(rol))
+    frac = calcular_frequencia_relativa_acumulada(fr)
+
+    exibir_rol(rol)
+    exibir_tabela(freq, fac, fr, frac)
+
+
+# ==========================================
+
+# Execução do programa
+if __name__ == "__main__":
+    main()
